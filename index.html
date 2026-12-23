@@ -3,6 +3,7 @@
 <title>Kart Riot</title>
 <meta name="claude:search" content="Kart Riot is a two-player online 3D go-kart combat racing game for phones. Two people open the page, ready up and race or battle live, with ramps, drifting, slipstreams, ram damage and seven pickups such as fireworks, oil and mud. Three maps: a sunset circuit, a lantern-lit night market and a scrapyard battle arena, plus solo play against bots.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kart Riot"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;1,800;1,900&family=Sofia+Sans:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--pink:#f0246e;--ink:#22121c;--paper:#fff;--soft:#fbe4ec;--sun:#ffd23f;
@@ -25,6 +26,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #menu{position:fixed;inset:0;pointer-events:none}
 #logo{position:absolute;left:calc(var(--l) + 4px);top:calc(var(--t) + 4px);color:#fff;font-size:clamp(54px,17vmin,108px);letter-spacing:-.01em;transform:skewX(-5deg);filter:drop-shadow(0 4px 0 #22121c)}
 #logo::after{content:"";position:absolute;left:3%;right:-8%;bottom:-13px;height:9px;background:linear-gradient(90deg,var(--pink) 0 62%,#fff 62% 74%,var(--sun) 74% 84%,#fff0 84%)}
+#bFull{pointer-events:auto;position:absolute;left:calc(var(--l) + 4px);top:calc(var(--t) + clamp(54px,17vmin,108px) + 22px);display:flex;align-items:center;gap:8px;background:#22121cb0;color:#fff;font-size:20px;padding:6px 14px}#bFull svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #panel{pointer-events:auto;position:absolute;background:var(--paper);overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 50px #22121c66;
 left:0;right:0;bottom:0;max-height:62%;border-radius:22px 22px 0 0;padding:20px var(--r) var(--b) var(--l)}
 #panel::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/8px 8px}
@@ -48,6 +50,7 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
 </style>
 <div id="menu">
  <h1 id="logo">Kart Riot</h1>
+ <button id="bFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
  <section id="panel">
   <div id="home" class="row" style="flex-direction:column;align-items:stretch;gap:10px">
    <input id="name" maxlength="12" autocomplete="off" aria-label="Your driver name" placeholder="Driver name">
@@ -61,6 +64,12 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
    <h2 style="font-size:34px">How to play</h2>
    <p class="note">The gas is automatic. Slide your left thumb anywhere on the left side to steer. Hold Drift through a corner and let go for a boost. On a keyboard: arrows, Space to drift, E for the item, C for camera.</p>
    <div id="how"></div><button id="bBack0">Back</button>
+  </div>
+  <div id="fshelp" hidden style="display:grid;gap:12px">
+   <h2 style="font-size:34px">Full screen on iPhone</h2>
+   <p>iPhone browsers can’t hide the address bar with a button. Add the game to your Home Screen instead, and it opens full screen every time.</p>
+   <p><b>1.</b> Tap your browser’s Share button.<br><b>2.</b> Tap Add to Home Screen, then Add.<br><b>3.</b> Open Kart Riot from its new icon.</p>
+   <button class="go" id="bBackF">Got it</button>
   </div>
   <div id="lobby" hidden style="display:grid;gap:10px">
    <div class="who" id="who"><div id="pA"></div><div class="big" id="score">vs</div><div id="pB"></div></div>
@@ -112,7 +121,7 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
  <div id="tl" class="big"><div id="pos"></div><div id="lap"></div></div>
  <div id="tc" class="big"><span id="time"></span><span id="ping"></span></div>
  <div id="lights"><i></i><i></i><i></i><i></i><i></i></div>
- <div id="tr"><canvas id="mini" width="232" height="178"></canvas><div class="row"><button id="bCam" aria-label="Change view"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="bSnd" aria-label="Sound"></button><button id="bQuit" aria-label="Quit race"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+ <div id="tr"><canvas id="mini" width="232" height="178"></canvas><div class="row"><button id="bCam" aria-label="Change view"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="bFullH" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="bSnd" aria-label="Sound"></button><button id="bQuit" aria-label="Quit race"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
  <div id="spd" class="big"><svg viewBox="0 0 150 84"><path d="M15 78A62 62 0 0 1 135 78" fill="none" stroke="#22121caa" stroke-width="13"/><path id="arc" d="M15 78A62 62 0 0 1 135 78" pathLength="100" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="0 100"/></svg><div><span id="kmh">0</span><small>km/h</small></div></div>
  <div id="toast" class="big"></div>
  <div id="btn"><button id="bItem" aria-label="Use item"></button><button id="bDrift">Drift</button><button id="bBrake">Brake</button></div>
@@ -808,34 +817,139 @@ const roomLink=c=>location.href.split('#')[0]+'#room='+c;
 const setHash=h=>{try{history.replaceState(null,'',location.pathname+location.search+h)}catch{}};
 // one id per tab that survives a refresh, so a returning player gets their own seat back at once
 const TAB=(()=>{const n=newCode()+newCode();try{const v=sessionStorage.getItem('kr_tab')||n;sessionStorage.setItem('kr_tab',v);return v}catch{return n}})();
+// ── backup relay: when two networks block a direct link (common on mobile data), the same packets go through a public
+// message server instead, sealed with a key made from the room code. Both players also say hello here, so each side
+// knows whether the other is really in the room. Loss is fine: every packet carries the full state and repeats events.
+const enc=new TextEncoder(),dec=new TextDecoder();
+function varLen(n) { const out = []; do { let b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 128; out.push(b); } while (n > 0); return out; }
+function str(s) { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
+function frame(type, flags, body) { const len = varLen(body.length); const out = new Uint8Array(1 + len.length + body.length); out[0] = (type << 4) | flags; out.set(len, 1); out.set(body, 1 + len.length); return out; }
+
+class MqttClient {
+  constructor(url, { clientId = 'kr-' + Math.random().toString(36).slice(2, 10), keepalive = 30, WS = (typeof WebSocket !== 'undefined' ? WebSocket : null) } = {}) {
+    this.url = url; this.clientId = clientId; this.keepalive = keepalive; this.WS = WS;
+    this.onmessage = null; this.onclose = null; this.open = false; this.closed = false;
+    this.buf = new Uint8Array(0); this.nextId = 1; this.pingT = null; this.waiters = new Map();
+  }
+  /** resolves once CONNACK(accepted) arrives */
+  connect(timeoutMs = 8000) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const fail = (e) => { if (settled) return; settled = true; clearTimeout(t); this.close(); reject(e instanceof Error ? e : new Error(String(e))); };
+      const t = setTimeout(() => fail(new Error('relay server did not answer')), timeoutMs);
+      let ws;
+      try { ws = new this.WS(this.url, 'mqtt'); } catch (e) { return fail(e); }
+      ws.binaryType = 'arraybuffer';
+      this.ws = ws;
+      ws.onopen = () => {
+        const body = [...str('MQTT'), 4, 0x02, this.keepalive >> 8, this.keepalive & 255, ...str(this.clientId)];
+        ws.send(frame(1, 0, new Uint8Array(body)));
+      };
+      ws.onerror = () => fail(new Error('could not reach the relay server'));
+      ws.onclose = () => { this._down(); if (!settled) fail(new Error('relay server closed the connection')); };
+      ws.onmessage = (e) => {
+        this._feed(new Uint8Array(e.data));
+      };
+      this._onConnack = (rc) => { if (rc !== 0) return fail(new Error('relay server refused us (code ' + rc + ')')); if (settled) return; settled = true; clearTimeout(t); this.open = true; this.pingT = setInterval(() => this._send(frame(12, 0, new Uint8Array(0))), this.keepalive * 500); resolve(this); };
+    });
+  }
+  _send(u8) { if (this.ws && this.ws.readyState === 1) this.ws.send(u8); }
+  subscribe(filter, timeoutMs = 6000) {
+    const id = this.nextId++ & 0xffff || 1;
+    const p = new Promise((resolve, reject) => { const t = setTimeout(() => { this.waiters.delete(id); reject(new Error('subscribe timed out')); }, timeoutMs); this.waiters.set(id, () => { clearTimeout(t); resolve(); }); });
+    this._send(frame(8, 2, new Uint8Array([id >> 8, id & 255, ...str(filter), 0])));
+    return p;
+  }
+  publish(topic, payload) {
+    const t = str(topic), pl = payload instanceof Uint8Array ? payload : enc.encode(String(payload));
+    const body = new Uint8Array(t.length + pl.length); body.set(t, 0); body.set(pl, t.length);
+    this._send(frame(3, 0, body));
+  }
+  get buffered() { return (this.ws && this.ws.bufferedAmount) || 0; }
+  close() { if (this.closed) return; this.closed = true; try { if (this.ws && this.ws.readyState === 1) this.ws.send(frame(14, 0, new Uint8Array(0))); } catch (e) { /* ignore */ } try { this.ws && this.ws.close(); } catch (e) { /* ignore */ } this._down(); }
+  _down() { const was = this.open; this.open = false; clearInterval(this.pingT); if ((was || this.closed) && !this._said) { this._said = true; this.onclose && this.onclose(); } }
+
+  _feed(chunk) {
+    const b = new Uint8Array(this.buf.length + chunk.length); b.set(this.buf, 0); b.set(chunk, this.buf.length); this.buf = b;
+    for (;;) {
+      if (this.buf.length < 2) return;
+      let mul = 1, len = 0, i = 1, d;
+      do { if (i >= this.buf.length) return; d = this.buf[i++]; len += (d & 127) * mul; mul *= 128; } while (d & 128);
+      if (this.buf.length < i + len) return;
+      const type = this.buf[0] >> 4, body = this.buf.subarray(i, i + len);
+      this.buf = this.buf.slice(i + len);
+      this._got(type, body);
+    }
+  }
+  _got(type, body) {
+    if (type === 2) return this._onConnack && this._onConnack(body[1]);
+    if (type === 9) { const id = (body[0] << 8) | body[1]; const w = this.waiters.get(id); if (w) { this.waiters.delete(id); w(); } return; }
+    if (type === 3) { const tl = (body[0] << 8) | body[1]; const topic = dec.decode(body.subarray(2, 2 + tl)); if (this.onmessage) this.onmessage(topic, body.slice(2 + tl)); }
+  }
+}
+
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+let rl=null;
+async function relayOpen(q){const me={q,s:Date.now(),n:0,seen:{},up:[],t:0,ok:0,sent:0};rl=me;q.st='';
+ try{const h=async k=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('kartriot/'+k+'/'+q.code)));
+  me.topic='kartriot/1/'+[...(await h('room')).subarray(0,10)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  me.key=await crypto.subtle.importKey('raw',await h('key'),'AES-GCM',false,['encrypt','decrypt'])}catch{return}
+ if(rl!==me)return;BROKERS.forEach((u,i)=>relayJoin(me,u,i));me.t=setInterval(()=>relayTick(me),1000)}
+async function relayJoin(me,url,i){if(rl!==me)return;const c=new MqttClient(url),again=()=>setTimeout(()=>relayJoin(me,url,i),3000);
+ try{await c.connect(8000);await c.subscribe(me.topic)}catch{c.close();again();return}
+ if(rl!==me)return c.close();me.up[i]=c;c.onmessage=(t,b)=>relayGot(me,i,b);c.onclose=()=>{if(me.up[i]===c)me.up[i]=null;if(rl===me)again()};relayHello(me)}
+function relayClose(){const me=rl;if(!me)return;relaySend(me,{bye:1});rl=null;clearInterval(me.t);setTimeout(()=>me.up.forEach(c=>c?.close()),600)}
+async function relaySend(me,o,only){o={...o,i:TAB,s:me.s,n:++me.n};try{const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},me.key,enc.encode(JSON.stringify(o)))),out=new Uint8Array(12+b.length);out.set(iv);out.set(b,12);
+ me.up.forEach((c,i)=>{if(c?.open&&(only==null||only===i))c.publish(me.topic,out)})}catch{}}
+// w: who I'm playing with ('' if nobody), r: 1 when that link runs through the relay
+function relayHello(me){const c=me.q.c,on=net?.peer&&c?.open;relaySend(me,{w:on?(c.rel?c.id:c.metadata?.tab||'direct'):'',r:on&&c.rel?1:0})}
+async function relayGot(me,i,b){let o;try{o=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},me.key,b.subarray(12))))}catch{return}
+ if(rl!==me||rm!==me.q||!o||typeof o.i!=='string'||o.i===TAB)return;const t=now(),q=me.q;let p=me.seen[o.i];const mine=()=>q.c?.rel&&q.c.id===o.i;
+ if(p&&o.s<p.s)return;if(!p||o.s>p.s){if(o.bye)return;if(p&&mine())dropped();p=me.seen[o.i]={s:o.s,n:0,first:t,last:0,via:[],w:'',r:0}}
+ p.via[i]=t;if(o.n<=p.n)return;p.n=o.n;if(o.bye){p.last=0;p.first=0;if(mine())dropped();return}
+ if(!p.last||t-p.last>5000)p.first=t;p.last=t;
+ if(o.d){if(mine())receive(o.d);return}
+ p.w=String(o.w||'');p.r=o.r?1:0;if(p.r&&p.w===TAB&&!mine())relayPair(me,o.i)}
+function relayPair(me,id){const q=me.q,old=q.c,op=q.p;clearTimeout(q.t);q.c=null;q.p=null;if(net.peer)peerGone();try{old?.close()}catch{}op?.destroy();me.ok=1;
+ const c=q.c={rel:1,id,open:true,close(){this.open=false;const p=me.seen[id];if(p)p.first=now()}};
+ seat(c,TAB<id,o=>{const t=now();if(!c.open||t-me.sent<(G?65:220))return;me.sent=t;const v=me.seen[id]?.via||[],k=BROKERS.findIndex((_,i)=>me.up[i]?.open&&t-(v[i]||-1e9)<4000);if(k>=0?me.up[k].buffered<20000:1)relaySend(me,{d:o},k<0?null:k)});relayHello(me)}
+function relayTick(me){const q=me.q;if(rl!==me||rm!==q)return;relayHello(me);if(net?.peer)return void(q.st='');
+ const t=now(),here=Object.entries(me.seen).filter(([,p])=>p.last&&t-p.last<3500),free=here.filter(([,p])=>!p.w).sort((a,b)=>a[0]<b[0]?-1:1)[0],taken=here.filter(([,p])=>p.w&&p.w!==TAB).length>1;
+ // give a direct link the first few seconds because it is faster, then use the relay
+ if(free&&t-free[1].first>(me.ok?1200:6000))return relayPair(me,free[0]);
+ const st=taken?'full':here.length?'found':me.up.some(c=>c?.open)?'wait':'';if(st&&st!==q.st){const was=q.st;q.st=st;q.full=st==='full'?1:0;if(st==='full')msg(FULL);else if(st==='found')msg('Found your friend. Connecting…');else if(was)msg(WAITING)}}
+const FULL='This room already has two players. Tap Change to use another room.';
 const WAITING='Waiting for your friend. You only need to send the invite once.';
 let rm=null;
-function exitRoom(){if(!rm)return;clearTimeout(rm.t);const p=rm.p;rm=null;p?.destroy();setHash('')}
-function enterRoom(code){if(rm){clearTimeout(rm.t);const p=rm.p;rm=null;p?.destroy();peerGone()}roomMem=code;store.set('room',code);setHash('#room='+code);rm={code};$('rmC').textContent=code;msg('Opening your room…');claim()}
+function exitRoom(){if(!rm)return;relayClose();clearTimeout(rm.t);const p=rm.p;rm=null;p?.destroy();setHash('')}
+function enterRoom(code){if(rm){relayClose();clearTimeout(rm.t);const p=rm.p;rm=null;p?.destroy();peerGone()}roomMem=code;store.set('room',code);setHash('#room='+code);rm={code};$('rmC').textContent=code;msg('Opening your room…');relayOpen(rm);claim()}
+// PeerJS's own default relays are gone, so name working address servers here
+const PJ={config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},...self.PJ_OPTS};
 function later(f,ms){const q=rm;clearTimeout(q.t);q.t=setTimeout(()=>rm===q&&f(),ms)}
-function fresh(id){const o=rm.p;rm.p=null;rm.c=null;o?.destroy();const p=rm.p=id?new Peer(id,{...self.PJ_OPTS,token:TAB}):new Peer({...self.PJ_OPTS});return p}
+function fresh(id){const o=rm.p;rm.p=null;rm.c=null;o?.destroy();const p=rm.p=id?new Peer(id,{...PJ,token:TAB}):new Peer(PJ);return p}
 async function claim(){const q=rm;clearTimeout(q.t);try{await loadPJ()}catch{if(rm===q){msg('No internet connection. Trying again…');later(claim,3000)}return}if(rm!==q)return;
  const p=fresh('kartriot2-'+q.code),live=()=>rm===q&&q.p===p;later(claim,12000);
- p.on('open',()=>{if(!live())return;clearTimeout(q.t);if(!net.peer)msg(q.full?'This room already has two players. Tap Change to use another room.':WAITING)});
+ p.on('open',()=>{if(!live())return;clearTimeout(q.t);if(!net.peer&&q.st!=='found')msg(q.full?FULL:WAITING)});
  p.on('connection',c=>{if(!live())return c.close();const same=q.c&&c.metadata?.tab===q.c.metadata?.tab;
   if(net.peer&&q.c?.open&&!same&&now()-net.last<4000){c.on('open',()=>{c.send({full:1});setTimeout(()=>c.close(),600)});return}
   wire(c,true)});
  p.on('disconnected',()=>{if(live()&&!p.destroyed)setTimeout(()=>{if(live()&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch{}},1500)});
- p.on('error',e=>{if(!live()||q.c?.open)return;if(e.type==='unavailable-id')visit();else{msg('Can’t reach the game server. Trying again…');later(claim,3000)}})}
-function visit(){const q=rm,p=fresh(),live=()=>rm===q&&q.p===p,again=()=>later(claim,400+random()*1400);later(()=>{msg('Your friend’s in the room but the connection is blocked. Try the same Wi-Fi. Still trying…');claim()},12000);
+ p.on('error',e=>{if(!live()||q.c?.open)return;if(e.type==='unavailable-id')visit();else{if(!q.st)msg('Can’t reach the game server. Trying again…');later(claim,3000)}})}
+function visit(){const q=rm,p=fresh(),live=()=>rm===q&&q.p===p,again=()=>later(claim,400+random()*1400);later(claim,12000);
  p.on('open',()=>live()&&wire(p.connect('kartriot2-'+q.code,{reliable:false,serialization:'json',metadata:{tab:TAB}}),false));
  p.on('error',()=>{if(live()&&!q.c?.open)again()})}
 function wire(c,host){const q=rm,old=q.c,live=()=>rm===q&&q.c===c;
  const open=()=>{if(rm!==q)return c.close();if(host){if(q.c&&q.c!==c){const o=q.c;q.c=null;o.close();peerGone()}q.c=c}if(!live())return;clearTimeout(q.t);q.full=0;
-  c.on('data',d=>{if(!live())return;if(d?.full){q.full=1;peerGone();msg('This room already has two players. Tap Change to use another room.');q.c=null;later(claim,6000);return}receive(d)});
-  net.meId=host?'a':'b';net.push=o=>c.open&&c.dataChannel.bufferedAmount<20000&&c.send(o);meet(host?'b':'a',host);if(G&&!G.over)toast('Your friend is back')};
+  c.on('data',d=>{if(!live())return;if(d?.full){q.full=1;peerGone();msg(FULL);q.c=null;later(claim,6000);return}receive(d)});
+  seat(c,host,o=>c.open&&c.dataChannel.bufferedAmount<20000&&c.send(o))};
  if(!host)q.c=c;c.on('open',open);c.on('close',()=>live()&&dropped());c.on('error',()=>live()&&dropped())}
+function seat(c,host,push){net.meId=host?'a':'b';net.push=push;meet(host?'b':'a',host);if(G&&!G.over)toast('Your friend is back')}
 function dropped(){if(!rm)return;const c=rm.c;rm.c=null;try{c?.close()}catch{}peerGone();if(G?.over&&$('bAgain').disabled){$('bAgain').disabled=false;$('ovM').textContent='The other driver left.'}
  msg('Your friend left. They’ll drop straight back in when they return.');const p=rm.p;if(p&&!p.destroyed&&!p.disconnected&&p.id==='kartriot2-'+rm.code)return;later(claim,300+random()*1200)}
 // phones suspend the page while you're in another app, so rejoin when it comes back
 let hid=0;function wake(){if(!rm)return;const gone=now()-hid,q=rm;if(gone<3000)return;setTimeout(()=>{if(rm!==q)return;if(net?.peer&&now()-net.last<2000)return;q.c=null;peerGone();claim()},net?.peer?1500:0)}
 document.addEventListener('visibilitychange',()=>document.hidden?hid=now():wake());
-addEventListener('pagehide',()=>{hid=now()-9999;rm?.p?.destroy()});addEventListener('pageshow',e=>e.persisted&&wake());addEventListener('online',()=>rm&&!net?.peer&&claim());
+addEventListener('pagehide',()=>{hid=now()-9999;if(rl)relaySend(rl,{bye:1});rm?.p?.destroy()});addEventListener('pageshow',e=>e.persisted&&wake());addEventListener('online',()=>rm&&!net?.peer&&claim());
 addEventListener('hashchange',()=>{const c=linkCode();if(!c||self.claude?.use)return;if(rm){if(c!==rm.code)enterRoom(c)}else if(!G){hint();$('bOnline').click()}});
 function hint(){if(self.claude?.use)return;const l=linkCode(),c=l||cleanCode(store.get('room',''));$('bOnline').textContent=l?'Join your friend':'Play together';$('hRoom').textContent=l?'You’re invited to room '+l:c?'Your room: '+c:''}
 $('bInv').onclick=async()=>{if(!rm)return;const url=roomLink(rm.code),b=$('bInv'),say=t=>{b.textContent=t;setTimeout(()=>b.textContent='Invite friend',1800)};
@@ -848,7 +962,7 @@ $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('bJoin').click()};
 setInterval(()=>{if(net?.push&&(net.meId||!room)){net.push(packet());hostTick();if(net?.miss&&now()-net.miss>(G_busy()?6000:2000)){net.miss=0;peerGone();room.presence({with:''}).catch(()=>{})}if(net?.peer&&net.last&&now()-net.last>(room?20000:9000)&&(!room||G_busy()&&!G.solo))room?peerGone():dropped()}},33);
 
 // ───────── interface ─────────
-function show(s){$('menu').hidden=!s;for(const i of['home','howto','lobby','over'])$(i).hidden=i!==s;if(s)sc=s}
+function show(s){$('menu').hidden=!s;for(const i of['home','howto','fshelp','lobby','over'])$(i).hidden=i!==s;if(s)sc=s}
 function msg(t){$('msg').textContent=t}
 let toT;function toast(t,ms=1100){const e=$('toast');e.textContent=t;e.className='big';void e.offsetWidth;e.classList.add('in');clearTimeout(toT);toT=setTimeout(()=>e.className='big out',ms)}
 const ico=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ITEMS[k][2]}</svg>`;
@@ -873,6 +987,16 @@ $('cols').onclick=e=>{const b=e.target.closest('button');if(b){P.col=+b.dataset.
 const choose=o=>{picked={...picked,...o,n:picked.n+1};drawLobby();if('map'in o)setTimeout(previewMap,30)};
 $('maps').onclick=e=>{const b=e.target.closest('button');b&&choose({map:+b.dataset.i})};$('laps').onclick=e=>{const b=e.target.closest('button');b&&choose({laps:+b.dataset.n})};$('bots').onclick=e=>{const b=e.target.closest('button');b&&choose({bots:+b.dataset.n})};
 $('bOnline').onclick=()=>{audio();wantNet=true;goOnline()};$('bSolo').onclick=()=>{audio();wantNet=false;show('lobby');msg('');drawLobby()};
+// ───────── full screen ─────────
+{const D=document,el=D.documentElement,can=!!(el.requestFullscreen?D.fullscreenEnabled:el.webkitRequestFullscreen&&D.webkitFullscreenEnabled),on=()=>D.fullscreenElement||D.webkitFullscreenElement,
+ app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,iph=/iPhone|iPod/.test(navigator.userAgent);
+ const go=async()=>{try{if(on())await(D.exitFullscreen||D.webkitExitFullscreen).call(D);else if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});else el.webkitRequestFullscreen()}catch{}};
+ const upd=()=>{const f=!!on();$('bFull').querySelector('span').textContent=f?'Exit full screen':'Full screen';$('bFullH').setAttribute('aria-label',f?'Exit full screen':'Full screen');for(const b of[$('bFull'),$('bFullH')])b.querySelector('path').setAttribute('d',f?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')};
+ let from='home';$('bFull').hidden=app||!(can||iph);$('bFullH').hidden=app||!can;
+ // the Home Screen icon saves the page address, so keep the room in it while the steps are showing
+ $('bFull').onclick=()=>{if(can)return go();if(sc==='fshelp')return;from=sc;if(!self.claude?.use)setHash('#room='+(rm?.code||myRoom()));show('fshelp')};$('bFullH').onclick=go;
+ $('bBackF').onclick=()=>{if(!rm&&!self.claude?.use)setHash('');show(from);if(from==='home')hint()};
+ D.addEventListener('fullscreenchange',upd);D.addEventListener('webkitfullscreenchange',upd)}
 $('bHow').onclick=()=>show('howto');$('bBack0').onclick=()=>show('home');$('bBack').onclick=()=>{leaveOnline();wantNet=false;show('home');hint()};
 const soloStart=()=>{const free=[0,1,2,3,4,5].filter(c=>c!==P.col);startGame({id:'solo',solo:1,host:1,map:picked.map,laps:picked.laps,start:now()+4000,drivers:[{name:P.name||'You',col:P.col,hat:P.hat,human:1,local:1},...['Dent','Clutch','Torque'].slice(0,picked.bots?3:1).map((n,i)=>({name:n,col:free[i],hat:[3,0,1][i],human:0,local:1,bot:1}))]})};
 $('bReady').onclick=()=>{audio();if(!wantNet)return soloStart();ready=!ready;drawLobby()};
