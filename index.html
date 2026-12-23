@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #menu{position:fixed;inset:0;pointer-events:none}
 #logo{position:absolute;left:calc(var(--l) + 4px);top:calc(var(--t) + 4px);color:#fff;font-size:clamp(54px,17vmin,108px);letter-spacing:-.01em;transform:skewX(-5deg);filter:drop-shadow(0 4px 0 #22121c)}
 #logo::after{content:"";position:absolute;left:3%;right:-8%;bottom:-13px;height:9px;background:linear-gradient(90deg,var(--pink) 0 62%,#fff 62% 74%,var(--sun) 74% 84%,#fff0 84%)}
-#bFull{pointer-events:auto;position:absolute;left:calc(var(--l) + 4px);top:calc(var(--t) + clamp(54px,17vmin,108px) + 22px);display:flex;align-items:center;gap:8px;background:#22121cb0;color:#fff;font-size:20px;padding:6px 14px}#bFull svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#mb{position:absolute;display:flex;gap:8px;left:calc(var(--l) + 4px);top:calc(var(--t) + clamp(54px,17vmin,108px) + 22px);}#mb button{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#22121cb0;color:#fff;font-size:20px;padding:6px 14px}#mb svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #panel{pointer-events:auto;position:absolute;background:var(--paper);overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 50px #22121c66;
 left:0;right:0;bottom:0;max-height:62%;border-radius:22px 22px 0 0;padding:20px var(--r) var(--b) var(--l)}
 #panel::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/8px 8px}
@@ -36,7 +36,7 @@ left:0;right:0;bottom:0;max-height:62%;border-radius:22px 22px 0 0;padding:20px 
 #home>*,#home .row{flex:none}#cols,#hats{display:flex;gap:7px}
 #cols button{flex:1;min-height:46px;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #f0c6d5;background:linear-gradient(115deg,var(--c) 58%,#fff 58% 64%,var(--d) 64%)!important}
 #cols button.on{box-shadow:0 0 0 3px var(--ink)}
-#home .row button{font-size:20px;padding:6px 8px}#hats button,.seg button{flex:1;padding:4px 2px;font-size:clamp(15px,4.4vmin,18px);min-height:44px}#hats svg{display:block;width:34px;height:30px;margin:0 auto 2px}.on{background:var(--ink)!important;color:#fff}
+#home .row button{font-size:20px;padding:6px 8px}#hats button,.seg button{flex:1;padding:4px 2px;font-size:clamp(15px,4.4vmin,18px);min-height:44px}#ctl svg{display:block;width:90px;height:44px;margin:4px auto 4px}#hats svg{display:block;width:34px;height:30px;margin:0 auto 2px}.on{background:var(--ink)!important;color:#fff}
 #maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#maps button{padding:0 0 7px;font-size:18px;display:grid;justify-items:center;gap:5px;overflow:hidden;border:3px solid #fff0}#maps button.on{border-color:var(--pink)}
 #maps canvas{width:100%;aspect-ratio:1.5}
 .seg{display:flex;gap:6px}
@@ -50,7 +50,7 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
 </style>
 <div id="menu">
  <h1 id="logo">Kart Riot</h1>
- <button id="bFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
+ <div id="mb"><button id="bFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button><button id="bSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span>Controls</span></button></div>
  <section id="panel">
   <div id="home" class="row" style="flex-direction:column;align-items:stretch;gap:10px">
    <input id="name" maxlength="12" autocomplete="off" aria-label="Your driver name" placeholder="Driver name">
@@ -58,12 +58,20 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
    <div id="hats" aria-label="Helmet"></div>
    <button class="go" id="bOnline" style="min-height:60px;font-size:32px">Play together</button>
    <p class="note" id="hRoom" style="text-align:center"></p>
-   <div class="row"><button id="bSolo">Solo</button><button id="bHow">How to play</button><button id="bGfx"></button></div>
+   <div class="row"><button id="bSolo">Solo</button><button id="bHow">How to play</button><button id="bSet2">Settings</button></div>
   </div>
   <div id="howto" hidden style="display:grid;gap:12px">
    <h2 style="font-size:34px">How to play</h2>
-   <p class="note">The gas is automatic. Slide your left thumb anywhere on the left side to steer. Hold Drift through a corner and let go for a boost. On a keyboard: arrows, Space to drift, E for the item, C for camera.</p>
+   <p class="note">Push the joystick to drive: further is faster, sideways turns, and back brakes, then reverses. Prefer buttons and pedals? Switch in Settings. Hold Drift through a corner and let go for a boost. On a keyboard: arrows or WASD, Space to drift, E for the item, C for camera.</p>
    <div id="how"></div><button id="bBack0">Back</button>
+  </div>
+  <div id="setts" hidden style="display:grid;gap:10px">
+   <h2 style="font-size:34px">Settings</h2>
+   <div class="seg" id="ctl"><button data-c="stick"><svg viewBox="0 0 90 44" aria-hidden="true"><circle cx="24" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.500"/><circle cx="29" cy="15" r="8" fill="currentColor"/><circle cx="74" cy="13" r="7" fill="currentColor"/><circle cx="72" cy="32" r="9" fill="currentColor"/></svg>Joystick</button><button data-c="pedals"><svg viewBox="0 0 90 44" aria-hidden="true"><path d="M14 14l-8 8 8 8M28 14l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="20" width="12" height="18" rx="3" fill="currentColor"/><rect x="71" y="12" width="14" height="26" rx="3" fill="currentColor"/></svg>Buttons and pedals</button></div>
+   <p class="note" id="ctlT" style="min-height:4.2em"></p>
+   <div class="row" id="sensR"><b style="flex:1.100">Steering</b><div class="seg" id="sens" style="flex:3"><button data-s="0">Soft</button><button data-s="1">Normal</button><button data-s="2">Sharp</button></div></div>
+   <div class="row"><b style="flex:1.100">Graphics</b><button id="bGfx" style="flex:3;font-size:18px;min-height:44px"></button></div>
+   <button class="go" id="bBackS">Done</button>
   </div>
   <div id="fshelp" hidden style="display:grid;gap:12px">
    <h2 style="font-size:34px">Full screen on iPhone</h2>
@@ -93,9 +101,9 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
 <style>
 #hud{position:fixed;inset:0;color:#fff;pointer-events:none;text-shadow:0 2px 4px #0008}
 #pad{position:absolute;left:0;top:18%;bottom:0;width:50%;pointer-events:auto;touch-action:none}
-#stick{position:absolute;width:148px;height:64px;border-radius:32px;background:linear-gradient(90deg,#fff5,#fff1 35% 65%,#fff5);border:2px solid #fff9;transform:translate(-50%,-50%);left:112px;top:auto}
-#stick::before,#stick::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-7px;border:solid #fff;border-width:3px 0 0 3px}#stick::before{left:13px;transform:rotate(-45deg)}#stick::after{right:13px;transform:rotate(135deg)}
-#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff,#f3dbe4 60%,#d9a9bb);box-shadow:0 3px 10px #0006}
+#stick{position:absolute;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#22121c33 40%,#22121c70);border:3px solid #fff9;transform:translate(-50%,-50%);transition:opacity .15s;opacity:.8}#stick.act{opacity:1}#stick.br{border-color:#ff5b5b;background:radial-gradient(circle,#d8231f33 40%,#d8231f80)}
+#stick::before,#stick::after{content:"";position:absolute;left:50%;width:10px;height:10px;margin-left:-6px;border:solid #fff;border-width:3px 0 0 3px;opacity:.85}#stick::before{top:11px;transform:rotate(45deg)}#stick::after{bottom:11px;transform:rotate(225deg)}
+#knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff,#f3dbe4 60%,#d9a9bb);box-shadow:0 3px 10px #0006}
 #tl{position:absolute;left:calc(var(--l) + 2px);top:var(--t)}
 #pos{font-size:84px;line-height:.8;transform-origin:0 60%;color:#fff;-webkit-text-stroke:0}#pos.p1{color:var(--sun)}#pos sup{font-size:.42em;vertical-align:.75em}#pos.pop{animation:pop .4s}@keyframes pop{0%{transform:scale(1.55) rotate(-6deg)}100%{transform:none}}
 #lap{font-size:25px;line-height:1.1}#lap i{display:inline-block;width:17px;height:16px;margin-right:4px;background:var(--pink);clip-path:path("M8.500 15.500C2 10.500 0 7.500 0 4.500A4.300 4.300 0 0 1 8.500 3 4.300 4.300 0 0 1 17 4.500C17 7.500 15 10.500 8.500 15.500Z")}#lap i.x{background:#fff4}
@@ -107,13 +115,19 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
 #btn #bDrift{width:104px;height:104px;right:calc(var(--r) + 2px);bottom:calc(var(--b) + 6px);font-size:27px;background:radial-gradient(circle at 40% 28%,#ff6a9c,#e01a63 62%,#a80d45)}
 #btn #bDrift::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(var(--k,#ffd23f) calc(var(--c,0)*1turn),#fff0 0);-webkit-mask:radial-gradient(closest-side,#0000 86%,#000 87%);mask:radial-gradient(closest-side,#0000 86%,#000 87%)}
 #bItem{width:88px;height:88px;right:calc(var(--r) + 14px);bottom:calc(var(--b) + 128px)}#bItem svg{width:58px;height:58px;display:block;margin:auto}#btn #bItem.has{background:radial-gradient(circle at 40% 30%,#fff,#ffe6ef 70%,#ffc3d7);border-color:var(--sun);animation:beat .9s infinite alternate}@keyframes beat{to{box-shadow:0 0 0 7px #ffd23f66,0 4px 14px #0005}}
-#bBrake{width:74px;height:74px;right:calc(var(--r) + 122px);bottom:calc(var(--b) + 4px)}
+#btn .ped{display:none}
+.pedals #pad{display:none}.pedals #btn .ped{display:block}
+#btn #bGas{width:104px;height:112px;border-radius:24px;right:calc(var(--r) + 2px);bottom:calc(var(--b) + 2px);font-size:30px;background:linear-gradient(#35cf8f,#129a63)}
+#btn #bBrake{width:74px;height:84px;border-radius:20px;right:calc(var(--r) + 118px);bottom:calc(var(--b) + 2px);background:linear-gradient(#f0554e,#b81d1d)}
+.pedals #btn #bDrift{width:80px;height:80px;font-size:23px;right:calc(var(--r) + 124px);bottom:calc(var(--b) + 106px)}
+#btn #bL,#btn #bR{width:88px;height:88px;bottom:calc(var(--b) + 6px);left:calc(var(--l) + 2px)}#btn #bR{left:calc(var(--l) + 102px)}#btn .ped svg{width:44px;height:44px;display:block;margin:auto;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#btn button.hit{filter:brightness(1.3);transform:scale(.95)}
 #spd{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--b) - 4px);width:150px;text-align:center}#spd svg{display:block;width:100%}#spd div{position:absolute;left:0;right:0;bottom:4px;font-size:46px;line-height:.75}#spd small{display:block;font-size:16px;line-height:1.3}
 #toast{position:absolute;left:0;right:0;top:25%;text-align:center;font-size:clamp(42px,13vmin,88px);line-height:.95;padding:0 12px;opacity:0;text-shadow:0 4px 0 #22121c,0 6px 20px #0008}#toast.in{animation:tin .26s cubic-bezier(.2,1.7,.4,1) both}@keyframes tin{from{transform:scale(1.7) skewX(-14deg);opacity:0}to{transform:none;opacity:1}}#toast.out{opacity:0;transition:opacity .22s}
 #lights{position:absolute;left:50%;top:calc(var(--t) + 44px);transform:translateX(-50%);display:flex;gap:9px;padding:9px 13px;border-radius:30px;background:#17101ae0;transition:opacity .4s}#lights i{width:30px;height:30px;border-radius:50%;background:#3b1820;box-shadow:inset 0 2px 4px #000a}#lights i.r{background:radial-gradient(circle at 40% 35%,#ffb0a0,#ff2a2a 50%,#b00012);box-shadow:0 0 18px #ff2a3acc}#lights i.g{background:radial-gradient(circle at 40% 35%,#e6ffd8,#3be36a 50%,#0c8a3a);box-shadow:0 0 18px #3be36acc}
 #mud{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s;filter:drop-shadow(0 5px 5px #0007)}
-@media(orientation:landscape) and (max-height:430px){#tr{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px}#mini{width:104px;height:80px}#btn #bDrift{width:94px;height:94px}#bItem{width:78px;height:78px;bottom:calc(var(--b) + 116px)}#bBrake{width:68px;height:68px;right:calc(var(--r) + 110px)}}
-@media(orientation:portrait){#spd{bottom:calc(var(--b) + 104px);width:120px;left:calc(var(--l) + 74px)}#spd div{font-size:38px}#pad{top:40%}#pos{font-size:72px}#stick{width:132px}}
+@media(orientation:landscape) and (max-height:430px){#tr{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px}#mini{width:104px;height:80px}#btn #bDrift{width:94px;height:94px}#bItem{width:78px;height:78px;bottom:calc(var(--b) + 116px)}#btn #bGas{width:94px;height:100px}#btn #bBrake{width:70px;height:76px;right:calc(var(--r) + 106px)}.pedals #btn #bDrift{width:72px;height:72px;right:calc(var(--r) + 108px);bottom:calc(var(--b) + 94px)}}
+@media(orientation:portrait){#spd{bottom:calc(var(--b) + 104px);width:120px;left:calc(var(--l) + 74px)}#spd div{font-size:38px}#pad{top:40%}#pos{font-size:72px}body:not(.pedals) #spd{bottom:calc(var(--b) + 176px)}#btn #bL,#btn #bR{width:74px;height:74px}#btn #bR{left:calc(var(--l) + 82px)}#btn #bGas{width:94px}#btn #bBrake{width:66px;right:calc(var(--r) + 104px)}.pedals #btn #bDrift{right:calc(var(--r) + 112px)}}
 </style>
 <div id="hud" hidden>
  <svg id="mud" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice"></svg>
@@ -124,7 +138,7 @@ p{margin:0}.note{font-size:15px}.note:empty{display:none}
  <div id="tr"><canvas id="mini" width="232" height="178"></canvas><div class="row"><button id="bCam" aria-label="Change view"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="bFullH" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="bSnd" aria-label="Sound"></button><button id="bQuit" aria-label="Quit race"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
  <div id="spd" class="big"><svg viewBox="0 0 150 84"><path d="M15 78A62 62 0 0 1 135 78" fill="none" stroke="#22121caa" stroke-width="13"/><path id="arc" d="M15 78A62 62 0 0 1 135 78" pathLength="100" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="0 100"/></svg><div><span id="kmh">0</span><small>km/h</small></div></div>
  <div id="toast" class="big"></div>
- <div id="btn"><button id="bItem" aria-label="Use item"></button><button id="bDrift">Drift</button><button id="bBrake">Brake</button></div>
+ <div id="btn"><button id="bItem" aria-label="Use item"></button><button id="bDrift">Drift</button><button id="bL" class="ped" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bR" class="ped" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="bGas" class="ped">Gas</button><button id="bBrake" class="ped">Brake</button></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -657,20 +671,42 @@ function rank(){const a=[...karts];if(W.S)a.sort((p,q)=>(p.ft&&q.ft)?p.ft-q.ft:p
 function raceT(){return G?(now()+(G.host?0:net.off)-G.start)/1000:0}
 function startGame(cfg){stopGame();if(!W||W.id!==cfg.map)buildWorld(cfg.map);W.boxes.forEach(b=>b.t=-1e9);acc=fr=0;fr=-60;G={...cfg,over:false,cd:9,t0:0};
  karts=cfg.drivers.map((d,i)=>mkKart(i,d));me=karts.find(k=>k.human&&k.local);if(me.lb)me.lb.visible=false;camMode===2&&(me.v.dr.visible=false);
- cy=me.yaw;show(null);$('hud').hidden=false;$('toast').className='big';inp.steer=0;inp.drift=inp.brake=false;itemUI();audio();sv.fill(0);sg.attributes.position.needsUpdate=true;snap=true}
+ cy=me.yaw;show(null);$('hud').hidden=false;$('toast').className='big';inp.steer=0;inp.drift=false;inp.brake=inp.gas=0;inp.reset();itemUI();audio();sv.fill(0);sg.attributes.position.needsUpdate=true;snap=true}
 function stopGame(){karts.forEach(k=>dropModel(k.v));shots.forEach(s=>scene.remove(s.m));slicks.forEach(s=>scene.remove(s.m));karts=[];shots=[];slicks=[];G=null;me=null;$('hud').hidden=true;$('mud').style.opacity=0;eng.forEach(e=>e.g.gain.value=0);if(skN){skN.gain.value=0;windN.gain.value=0}}
 
 // ───────── input ─────────
 const inp={steer:0,brake:false,drift:false},keys={};
-{const pad=$('pad'),st=$('stick'),kn=$('knob');let id=null,x0=0;const mv=x=>{const d=clamp((x-x0)/56,-1,1);inp.touch=Math.sign(d)*abs(d)**1.25;kn.style.transform=`translateX(${d*38}px)`};
- pad.onpointerdown=e=>{id=e.pointerId;pad.setPointerCapture?.(id);x0=e.clientX;const r=pad.getBoundingClientRect();st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';mv(x0);audio()};
- pad.onpointermove=e=>{if(e.pointerId===id)mv(e.clientX)};pad.onpointerup=pad.onpointercancel=e=>{if(e.pointerId===id){id=null;inp.touch=0;kn.style.transform=''}};
- const place=()=>{if(id==null){st.style.left='112px';st.style.top=(pad.clientHeight||300)-64+'px'}};addEventListener('resize',place);new ResizeObserver(place).observe(pad);
- const hold=(b,k)=>{b.onpointerdown=e=>{inp['t_'+k]=true;b.setPointerCapture?.(e.pointerId);e.preventDefault()};b.onpointerup=b.onpointercancel=()=>inp['t_'+k]=false};hold($('bDrift'),'drift');hold($('bBrake'),'brake');
+let ctl=store.get('ctl','stick')==='pedals'?'pedals':'stick',sens=clamp(num(store.get('sens','1')),0,2)|0;
+const held=new Map(),isHeld=n=>{for(const b of held.values())if(b===n)return true;return false};
+{const pad=$('pad'),st=$('stick'),kn=$('knob'),RAD=52;let id=null,x0=0,y0=0;
+ // Sideways and forward are all "go", so a hard turn never loses speed by accident. Only pulling back brakes.
+ const mv=(x,y)=>{let dx=x-x0,dy=y-y0,l=hypot(dx,dy);const r=pad.getBoundingClientRect();
+  if(l>RAD*1.35){const q=(l-RAD*1.35)/l;x0+=dx*q;y0+=dy*q;dx=x-x0;dy=y-y0;l=hypot(dx,dy)} // the base follows a thumb that slides away
+  st.style.left=x0-r.left+'px';st.style.top=y0-r.top+'px';const m=min(1,l/RAD),ux=l?dx/l:0,uy=l?dy/l:0;kn.style.transform=`translate(${ux*m*RAD}px,${uy*m*RAD}px)`;
+  const X=ux*m,a=clamp((abs(X)-.08)/.8,0,1);inp.touch=Math.sign(X)*a**[1.7,1.25,.95][sens];
+  const back=m>.2&&uy>(inp.jb?.35:.55);inp.jb=back?clamp((m-.2)/.5,.25,1):0;inp.jg=back?0:clamp((m-.12)/.68,0,1);st.classList.toggle('br',back)};
+ const rest=()=>{st.style.left='';st.style.top='';st.style.left=max(84,$('tl').offsetLeft+76)+'px';st.style.top=(pad.clientHeight||300)-92+'px'};
+ const up=()=>{id=null;inp.touch=inp.jg=inp.jb=0;kn.style.transform='';st.classList.remove('act','br');rest()};
+ inp.reset=()=>{held.clear();document.querySelectorAll('#btn .hit').forEach(b=>b.classList.remove('hit'));inp.st=0;up()};
+ pad.onpointerdown=e=>{if(id!=null&&id!==e.pointerId&&e.isPrimary===false)return;id=e.pointerId;try{pad.setPointerCapture(id)}catch{}x0=e.clientX;y0=e.clientY;st.classList.add('act');mv(x0,y0);audio()};
+ pad.onpointermove=e=>{if(e.pointerId===id)mv(e.clientX,e.clientY)};pad.onpointerup=pad.onpointercancel=e=>{if(e.pointerId===id)up()};
+ addEventListener('resize',()=>id==null&&rest());new ResizeObserver(()=>id==null&&rest()).observe(pad);
+ // held buttons: a thumb can slide from one to the next, such as Gas to Drift or left to right
+ const HB=['bDrift','bBrake','bGas','bL','bR'],mark=()=>HB.forEach(n=>$(n).classList.toggle('hit',isHeld(n)));
+ for(const n of HB)$(n).onpointerdown=e=>{e.preventDefault();try{$(n).releasePointerCapture(e.pointerId)}catch{}held.set(e.pointerId,n);mark();audio()};
+ addEventListener('pointermove',e=>{if(!held.has(e.pointerId))return;const n=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('button')?.id;if(HB.includes(n)&&n!==held.get(e.pointerId)){held.set(e.pointerId,n);mark()}});
+ for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(held.delete(e.pointerId))mark()});
  $('bItem').onpointerdown=e=>{e.preventDefault();me&&useItem(me)};
- addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(G&&/^(Arrow|Space)/.test(e.code))e.preventDefault();if(e.repeat)return;keys[e.code]=1;if(G&&(e.code==='KeyE'||e.code==='ShiftLeft'))useItem(me);if(G&&e.code==='KeyC')$('bCam').click()});addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0;inp.t_drift=inp.t_brake=false});
+ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(G&&/^(Arrow|Space)/.test(e.code))e.preventDefault();if(e.repeat)return;keys[e.code]=1;if(G&&(e.code==='KeyE'||e.code==='ShiftLeft'))useItem(me);if(G&&e.code==='KeyC')$('bCam').click()});addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0;inp.reset()});
  document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault())}
-function readInput(){const k=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);inp.steer=k||inp.touch||0;inp.drift=!!(keys.Space||inp.t_drift);inp.brake=!!(keys.ArrowDown||keys.KeyS||inp.t_brake)}
+let inT=0;function readInput(){const t=now(),dt=min(.05,(t-inT)/1000);inT=t;const k=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),kb=keys.ArrowDown||keys.KeyS,kg=keys.ArrowUp||keys.KeyW;
+ const drift=isHeld('bDrift');let steer=inp.touch||0,gas=inp.jg||0,brake=inp.jb||0;
+ if(ctl==='pedals'){const w=(isHeld('bR')?1:0)-(isHeld('bL')?1:0),q=(w?[4,6.5,11][sens]:12)*dt;inp.st=(inp.st||0)*w<0?0:inp.st||0;inp.st+=clamp(w-inp.st,-q,q);steer=inp.st;brake=isHeld('bBrake')?1:0;gas=!brake&&(isHeld('bGas')||drift)?1:0} // Drift keeps the gas on, one thumb can't hold both
+ inp.steer=k||steer;inp.drift=!!(keys.Space||drift);inp.brake=kb?1:kg?0:brake;inp.gas=kb?0:kg?1:gas}
+const setCtl=c=>{ctl=c;store.set('ctl',c);document.body.classList.toggle('pedals',c==='pedals');inp.reset();drawSet()};
+function drawSet(){[...$('ctl').children].forEach(b=>b.classList.toggle('on',b.dataset.c===ctl));[...$('sens').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===sens));$('ctlT').textContent=ctl==='stick'?'Push further to go faster, sideways to turn, and pull back to brake, then reverse. Drift and items are on the right.':'Left and right on the left side. Gas, brake, drift and items on the right. You can slide your thumb from Gas to Drift.'}
+$('ctl').onclick=e=>{const b=e.target.closest('button');b&&setCtl(b.dataset.c)};$('sens').onclick=e=>{const b=e.target.closest('button');if(b){sens=+b.dataset.s;store.set('sens',sens);drawSet()}};
+let setFrom='home';$('bSet').onclick=$('bSet2').onclick=()=>{if(sc==='setts')return;if(sc==='fshelp')$('bBackF').click();setFrom=sc;show('setts')};$('bBackS').onclick=()=>{show(setFrom);if(setFrom==='lobby')drawLobby()};
 
 // ───────── physics ─────────
 function step(k,h,t){
@@ -681,7 +717,11 @@ function step(k,h,t){
  if(k.spin>0){k.spin-=h;if(k.gr){const f=exp(-2.2*h);k.vx*=f;k.vz*=f}k.rot+=h*11*min(1,k.spin+.25);if(k.spin<=0){k.rot=0;k.w=0}}
  else if(k.gr&&run){
   const top=(26+(k.boost>0?11:0)+(mega?3:0)+k.draft*2.5)*(k.pace||1)*(off&&k.boost<=0?.55:1),acc=k.boost>0?26:11.5;
-  if(I.brake){if(vf>.5)vf-=24*h;else vf=max(vf-9*h,-8)}else if(vf<top)vf+=acc*(1-max(0,vf/top)**2*.86)*h;else vf-=(vf-top)*1.6*h;
+  const gas=k.boost>0?1:I.gas??1,tg=top*gas,bk=+I.brake;
+  if(bk){if(vf>.5)vf-=24*bk*h;else vf=max(vf-9*h,-8*bk)}
+  else if(gas<=0)vf-=clamp(vf,-6*h,6*h); // off the gas: roll to a stop
+  else if(vf<0)vf+=20*h;
+  else if(vf<tg)vf+=acc*(.45+.55*gas)*(1-(vf/tg)**2*.86)*h;else vf-=(vf-tg)*1.6*h;
   vf-=vf*.03*h;
   const dr=I.drift&&vf>9&&abs(k.steer)>.12;if(dr&&!k.drift){k.drift=k.steer>0?1:-1}if(!I.drift||vf<7){if(k.drift&&k.chg>.7){k.boost=max(k.boost,min(1.5,k.chg*.55));if(k===me)tone(300,.25,'sawtooth',.15,900)}k.drift=0;k.chg=0}
   if(k.drift)k.chg=min(2.6,k.chg+h*(.5+min(1,abs(vl)/5)));
@@ -752,7 +792,7 @@ function bump(a,b,h){const dx=b.x-a.x,dz=b.z-a.z,q=hypot(dx,dz)||.01,m=.82*(a.sc
   for(const k of[a,b])k.bang=max(k.bang||0,j),k.hx=k===a?nx:-nx,k.hz=k===a?nz:-nz}}
 
 // ───────── bots ─────────
-function bot(k,h,t){const I=k.inp;let tx,tz;k.think-=h;const v=hypot(k.vx,k.vz);
+function bot(k,h,t){const I=k.inp;I.gas=1;let tx,tz;k.think-=h;const v=hypot(k.vx,k.vz);
  if(W.S){if(k.think<=0){k.think=1.5+random()*2;k.lat0=(random()-.5)*6}const n=W.S[(k.i+3+floor(v*.3))%W.N];let l=k.lat0;tx=n.x+n.rx*l;tz=n.z+n.rz*l;let br=false;for(let j=2;j<v*.75;j+=2){const s=W.S[(k.i+j)%W.N],vm=sqrt(MU*.95/max(.004,abs(s.ks)));if(v>vm+j*1.1)br=true}I.brake=br;I.drift=false;
   const lead=karts.filter(o=>o.human&&!o.ft).map(prog),L=lead.length?max(...lead):prog(k);k.pace=clamp(.95+(L-prog(k))*.0012,.86,1.06)-(k.id%3)*.012;if(k.human)k.pace=.9}
  else{if(k.think<=0||!k.goal){k.think=1+random()*1.5;const es=karts.filter(o=>o!==k&&!o.out),bs=W.boxes.filter(b=>t-b.t>4&&b.y<1);const near=a=>a.sort((p,q)=>hypot(p.x-k.x,p.z-k.z)-hypot(q.x-k.x,q.z-k.z))[0];k.goal=(!k.item&&bs.length?near(bs):near(es))||{x:0,z:20}}
@@ -962,7 +1002,7 @@ $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('bJoin').click()};
 setInterval(()=>{if(net?.push&&(net.meId||!room)){net.push(packet());hostTick();if(net?.miss&&now()-net.miss>(G_busy()?6000:2000)){net.miss=0;peerGone();room.presence({with:''}).catch(()=>{})}if(net?.peer&&net.last&&now()-net.last>(room?20000:9000)&&(!room||G_busy()&&!G.solo))room?peerGone():dropped()}},33);
 
 // ───────── interface ─────────
-function show(s){$('menu').hidden=!s;for(const i of['home','howto','fshelp','lobby','over'])$(i).hidden=i!==s;if(s)sc=s}
+function show(s){$('menu').hidden=!s;for(const i of['home','howto','setts','fshelp','lobby','over'])$(i).hidden=i!==s;if(s)sc=s}
 function msg(t){$('msg').textContent=t}
 let toT;function toast(t,ms=1100){const e=$('toast');e.textContent=t;e.className='big';void e.offsetWidth;e.classList.add('in');clearTimeout(toT);toT=setTimeout(()=>e.className='big out',ms)}
 const ico=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ITEMS[k][2]}</svg>`;
@@ -994,7 +1034,7 @@ $('bOnline').onclick=()=>{audio();wantNet=true;goOnline()};$('bSolo').onclick=()
  const upd=()=>{const f=!!on();$('bFull').querySelector('span').textContent=f?'Exit full screen':'Full screen';$('bFullH').setAttribute('aria-label',f?'Exit full screen':'Full screen');for(const b of[$('bFull'),$('bFullH')])b.querySelector('path').setAttribute('d',f?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')};
  let from='home';$('bFull').hidden=app||!(can||iph);$('bFullH').hidden=app||!can;
  // the Home Screen icon saves the page address, so keep the room in it while the steps are showing
- $('bFull').onclick=()=>{if(can)return go();if(sc==='fshelp')return;from=sc;if(!self.claude?.use)setHash('#room='+(rm?.code||myRoom()));show('fshelp')};$('bFullH').onclick=go;
+ $('bFull').onclick=()=>{if(can)return go();if(sc==='fshelp')return;if(sc==='setts')$('bBackS').click();from=sc;if(!self.claude?.use)setHash('#room='+(rm?.code||myRoom()));show('fshelp')};$('bFullH').onclick=go;
  $('bBackF').onclick=()=>{if(!rm&&!self.claude?.use)setHash('');show(from);if(from==='home')hint()};
  D.addEventListener('fullscreenchange',upd);D.addEventListener('webkitfullscreenchange',upd)}
 $('bHow').onclick=()=>show('howto');$('bBack0').onclick=()=>show('home');$('bBack').onclick=()=>{leaveOnline();wantNet=false;show('home');hint()};
@@ -1027,7 +1067,7 @@ function update(dt){ct+=dt;
   // rescue bots that stop making progress
   if(W.S&&t>0)for(const k of karts)if(k.local&&k.bot){const p=prog(k);if(!(p<=(k.bp??-1e9)+5)){k.bp=p;k.bt=t}else if(t-k.bt>6){k.bt=t;k.bp=p;self.__test&&console.warn('rescue',W.id,k.i,p,k.y,W.ground(k.x,k.z,k.i),k.lat);respawn(k)}}
   // stuck human
-  if(me&&!me.ft&&t>2&&!me.out){me.stk=hypot(me.vx,me.vz)<1.2&&!inp.brake&&me.spin<=0?(me.stk||0)+dt:0;if(me.stk>2.2){me.stk=0;respawn(me)}
+  if(me&&!me.ft&&t>2&&!me.out){me.stk=hypot(me.vx,me.vz)<1.2&&!inp.brake&&inp.gas>.3&&me.spin<=0?(me.stk||0)+dt:0;if(me.stk>2.2){me.stk=0;respawn(me)}
    if(W.S){const s=W.S[me.i],d=sin(me.yaw)*s.tx+cos(me.yaw)*s.tz;me.wr=d<-.5&&me.spin<=0?(me.wr||0)+dt:0;if(me.wr>1.2){toast('Wrong way',600);me.wr=.3}}}
   for(const L of[shots,slicks])for(let i=L.length-1;i>=0;i--){const s=L[i];if(L===slicks)s.age+=dt;if(s.dead){if(L===shots&&s.kind==='rocket')boom(s.x,s.y,s.z,12);scene.remove(s.m);L.splice(i,1)}}
   if(!G.over){if(W.S?me.ft:(me.out||karts.filter(k=>!k.out).length<2||t>180)){G.end=(G.end||0)+dt;if(G.end>(W.S?1.6:2.2))finish();else if(G.end===dt)toast(W.S?'Finish!':me.out?'Wrecked!':'Last one standing!',1500)}}
@@ -1087,13 +1127,13 @@ function foc(x,y,z){const l=SD,q=64/1024;x=Math.round(x/q)*q;z=Math.round(z/q)*q
 // ───────── loop with automatic quality ─────────
 let lt=now(),acc=0,fr=0;function loop(){requestAnimationFrame(loop);const t=now(),dt=min(.1,(t-lt)/1000);lt=t;if(document.hidden)return;update(dt);view(dt);if(++fr<=0)return;acc+=dt;
  if(fr>=80){const ms=acc/fr*1000;if(gfx==='auto'&&ms>20.5){if(tier===2&&Q>1.5){Q=1.5;size()}else if(tier===2){setTier(1);store.set('tier',1)}else if(tier===1&&Q>1.05){Q=max(1.05,Q*.82);size()}else if(tier===1){Q=min(1.4,devicePixelRatio||1);setTier(0);store.set('tier',0)}else if(Q>.85){Q=max(.85,Q*.85);size()}else if(R.shadowMap.enabled&&ms>25){R.shadowMap.enabled=false;sun.castShadow=false;setTier(0)}fr=-40}else fr=0;acc=0}}
-drawLook();picked.map=0;drawLobby();show('home');hint();
+setCtl(ctl);drawLook();picked.map=0;drawLobby();show('home');hint();
 function start(){previewMap();if(!self.__test)loop();
  // someone who has played before goes straight from the link (or a refresh) into the room
  if(linkCode()&&P.name&&sc==='home'&&!self.claude?.use){wantNet=true;goOnline()}}
 if(self.__test)start();else Promise.race([Promise.all(['italic 900 40px "Sofia Sans Extra Condensed"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(start);
 setInterval(()=>{if(sc==='lobby'&&!G)drawLobby()},400);
-if(self.__test)self.KR={update,view,soloStart,choose,get G(){return G},get karts(){return karts},get me(){return me},get W(){return W},get net(){return net},get shots(){return shots},inp,startGame,useItem,buildWorld,rank,itemUI,setCam:n=>camMode=n,G_busy,setTier,get tier(){return tier},R,scene,get cam(){return cam},previewMap,P};
+if(self.__test)self.KR={update,view,soloStart,choose,get G(){return G},get karts(){return karts},get me(){return me},get W(){return W},get net(){return net},get shots(){return shots},inp,held,startGame,useItem,buildWorld,rank,itemUI,setCam:n=>camMode=n,G_busy,setTier,get tier(){return tier},R,scene,get cam(){return cam},previewMap,P};
 }
 </script>
 </body></html>
